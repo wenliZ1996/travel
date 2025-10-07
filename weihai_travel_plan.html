@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>威海·雪景之旅 | 四天三夜</title>
+    <link href="https://lf6-cdn-tos.bytecdntp.com/cdn/expire-100-M/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-text: #2c2c2c;
+            --secondary-text: #666666;
+            --accent-color: #8b7355;
+            --light-gray: #f8f8f8;
+            --border-color: #e5e5e5;
+            --paper-bg: #fefefe;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--paper-bg);
+            color: var(--primary-text);
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 375px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 日式极简风格 - 大量留白 */
+        .section {
+            padding: 60px 30px;
+            position: relative;
+        }
+
+        .header-section {
+            padding: 80px 30px 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 28px;
+            font-weight: 400;
+            color: var(--primary-text);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--secondary-text);
+            font-weight: 300;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .weather-info {
+            font-size: 12px;
+            color: var(--accent-color);
+            font-weight: 300;
+            margin-top: 30px;
+        }
+
+        .day-section {
+            margin-bottom: 80px;
+            position: relative;
+        }
+
+        .day-header {
+            margin-bottom: 40px;
+        }
+
+        .day-number {
+            font-size: 12px;
+            color: var(--accent-color);
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .day-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            font-weight: 400;
+            color: var(--primary-text);
+            margin-bottom: 5px;
+        }
+
+        .day-date {
+            font-size: 12px;
+            color: var(--secondary-text);
+            font-weight: 300;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            padding-left: 50px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            border: 3px solid white;
+            box-shadow: 0 0 0 1px var(--border-color);
+        }
+
+        .time {
+            font-size: 11px;
+            color: var(--accent-color);
+            font-weight: 300;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .activity {
+            font-size: 14px;
+            color: var(--primary-text);
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .location {
+            font-size: 12px;
+            color: var(--secondary-text);
+            font-weight: 300;
+            margin-bottom: 8px;
+        }
+
+        .notes {
+            font-size: 11px;
+            color: var(--accent-color);
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .transport-section {
+            margin: 60px 0;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: var(--primary-text);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .transport-item {
+            margin-bottom: 25px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .transport-item::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-size: 12px;
+        }
+
+        .transport-text {
+            font-size: 12px;
+            color: var(--secondary-text);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .tips-section {
+            background: var(--light-gray);
+            padding: 50px 30px;
+            margin: 60px 0;
+        }
+
+        .tip-item {
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: var(--secondary-text);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .tip-item::before {
+            content: '•';
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px 30px 40px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-text {
+            font-size: 11px;
+            color: var(--secondary-text);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* 日式极简的装饰元素 */
+        .zen-line {
+            width: 60px;
+            height: 1px;
+            background: var(--accent-color);
+            margin: 30px auto;
+        }
+
+        .zen-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            margin: 20px auto;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 375px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .section {
+                padding: 40px 20px;
+            }
+            
+            .header-section {
+                padding: 60px 20px 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <section class="header-section">
+            <div class="zen-line"></div>
+            <h1 class="title">威海·雪景之旅</h1>
+            <p class="subtitle">四天三夜 · 海滨雪景体验</p>
+            <div class="zen-dot"></div>
+            <div class="weather-info">
+                最佳看雪时间：12月-2月<br>
+                预计温度：-2°C ~ 8°C<br>
+                建议穿着：厚外套、防滑鞋
+            </div>
+        </section>
+
+        <!-- 第一天 -->
+        <section class="section">
+            <div class="day-section">
+                <div class="day-header">
+                    <div class="day-number">第一天</div>
+                    <h2 class="day-title">市区初探 · 海滨雪景</h2>
+                    <div class="day-date">抵达威海 · 市区观光</div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">10:00 - 12:00</div>
+                        <div class="activity">威海公园</div>
+                        <div class="location">海边大相框 · 雪景打卡</div>
+                        <div class="notes">欣赏海边雪景，拍摄冬日海滨风光</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">14:00 - 16:00</div>
+                        <div class="activity">悦海公园</div>
+                        <div class="location">海边灯塔 · 文艺拍摄</div>
+                        <div class="notes">参观海边灯塔，感受冬日海滨宁静</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">18:00 - 20:00</div>
+                        <div class="activity">韩乐坊</div>
+                        <div class="location">韩式美食街区</div>
+                        <div class="notes">品尝正宗韩式烤肉、石锅拌饭</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二天 -->
+        <section class="section">
+            <div class="day-section">
+                <div class="day-header">
+                    <div class="day-number">第二天</div>
+                    <h2 class="day-title">天鹅湖 · 自然之美</h2>
+                    <div class="day-date">荣成天鹅湖之旅</div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">09:00 - 11:30</div>
+                        <div class="activity">烟墩角天鹅湖</div>
+                        <div class="location">荣成市 · 大天鹅栖息地</div>
+                        <div class="notes">观赏西伯利亚迁徙大天鹅，人与自然和谐</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">14:00 - 16:30</div>
+                        <div class="activity">那香海天鹅湖</div>
+                        <div class="location">国家公园 · 湿地景观</div>
+                        <div class="notes">继续观赏天鹅，感受冬日湿地魅力</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">18:30 - 20:30</div>
+                        <div class="activity">市区海鲜晚餐</div>
+                        <div class="location">威海市区 · 海鲜餐厅</div>
+                        <div class="notes">品尝鲅鱼水饺、海肠捞饭等特色</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三天 -->
+        <section class="section">
+            <div class="day-section">
+                <div class="day-header">
+                    <div class="day-number">第三天</div>
+                    <h2 class="day-title">刘公岛 · 历史记忆</h2>
+                    <div class="day-date">历史文化深度游</div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">09:30 - 12:00</div>
+                        <div class="activity">甲午战争博物馆</div>
+                        <div class="location">刘公岛 · 北洋海军历史</div>
+                        <div class="notes">了解甲午战争历史，缅怀英烈</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">14:00 - 17:00</div>
+                        <div class="activity">历史遗址群</div>
+                        <div class="location">工程局、机器局、屯煤所</div>
+                        <div class="notes">参观近代海军基地遗址，感受历史</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">19:00 - 21:00</div>
+                        <div class="activity">欧乐坊夜市</div>
+                        <div class="location">网红小吃街区</div>
+                        <div class="notes">品尝各式网红小吃，体验夜生活</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第四天 -->
+        <section class="section">
+            <div class="day-section">
+                <div class="day-header">
+                    <div class="day-number">第四天</div>
+                    <h2 class="day-title">海岸线 · 雪景告别</h2>
+                    <div class="day-date">最美海岸线之旅</div>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">09:00 - 11:00</div>
+                        <div class="activity">火炬八街</div>
+                        <div class="location">垂直海岸公路 · 网红打卡</div>
+                        <div class="notes">雪后斜坡公路，房屋海岸相映成趣</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">14:00 - 16:00</div>
+                        <div class="activity">威海国际浴场</div>
+                        <div class="location">沙滩雪景 · 温柔美感</div>
+                        <div class="notes">冬季沙滩被雪覆盖，别样温柔</div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="time">18:00</div>
+                        <div class="activity">返程</div>
+                        <div class="location">结束美好旅程</div>
+                        <div class="notes">带着威海雪景的美好回忆返程</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 交通信息 -->
+        <section class="transport-section">
+            <h3 class="section-title">交通路线</h3>
+            <div class="transport-item">
+                <div class="transport-text">威海市区 → 荣成天鹅湖：约1小时车程，建议包车或自驾</div>
+            </div>
+            <div class="transport-item">
+                <div class="transport-text">市区 → 刘公岛：乘船15分钟，每30分钟一班</div>
+            </div>
+            <div class="transport-item">
+                <div class="transport-text">火炬八街 → 国际浴场：公交约20分钟，打车10分钟</div>
+            </div>
+            <div class="transport-item">
+                <div class="transport-text">市区内：公交便利，建议步行体验海滨风光</div>
+            </div>
+        </section>
+
+        <!-- 实用提示 -->
+        <section class="tips-section">
+            <h3 class="section-title">实用提示</h3>
+            <div class="tip-item">冬季威海气温较低，建议携带厚外套、围巾、手套</div>
+            <div class="tip-item">雪后路面湿滑，务必准备防滑鞋</div>
+            <div class="tip-item">海边风大，注意保暖防风</div>
+            <div class="tip-item">天鹅湖最佳观赏时间为上午10点前</div>
+            <div class="tip-item">刘公岛船票建议提前预订</div>
+            <div class="tip-item">携带相机记录雪景，手机注意防潮</div>
+            <div class="tip-item">品尝当地海鲜，注意新鲜度</div>
+            <div class="tip-item">准备现金，部分小店不支持移动支付</div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <div class="zen-line"></div>
+            <div class="footer-text">威海雪景之旅 · 四天三夜</div>
+            <div class="footer-text">愿您拥有美好的冬日海滨回忆</div>
+            <div class="zen-dot"></div>
+        </footer>
+    </div>
+</body>
+</html>
